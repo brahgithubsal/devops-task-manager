@@ -1,0 +1,51 @@
+{
+  "dashboard": {
+    "id": null,
+    "uid": "devops-task-manager",
+    "title": "DevOps Task Manager — Dashboard",
+    "tags": ["devops", "bootcamp"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Backend Health (UP/DOWN)",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+        "targets": [{"expr": "up{job=\"backend\"}", "legendFormat": "Backend"}],
+        "fieldConfig": {"defaults": {"mappings": [{"type": "value", "options": {"0": {"text": "DOWN", "color": "red"}, "1": {"text": "UP", "color": "green"}}}]}}
+      },
+      {
+        "id": 2,
+        "title": "CPU Usage (%)",
+        "type": "gauge",
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+        "targets": [{"expr": "100 - (avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)", "legendFormat": "CPU"}],
+        "fieldConfig": {"defaults": {"max": 100, "thresholds": {"steps": [{"value": 0, "color": "green"}, {"value": 60, "color": "yellow"}, {"value": 80, "color": "red"}]}}}
+      },
+      {
+        "id": 3,
+        "title": "Memory Usage (%)",
+        "type": "gauge",
+        "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+        "targets": [{"expr": "(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100", "legendFormat": "Memory"}],
+        "fieldConfig": {"defaults": {"max": 100, "thresholds": {"steps": [{"value": 0, "color": "green"}, {"value": 70, "color": "yellow"}, {"value": 85, "color": "red"}]}}}
+      },
+      {
+        "id": 4,
+        "title": "Container Status",
+        "type": "table",
+        "gridPos": {"h": 6, "w": 12, "x": 0, "y": 4},
+        "targets": [{"expr": "up", "legendFormat": "{{job}}", "format": "table", "instant": true}]
+      },
+      {
+        "id": 5,
+        "title": "Targets Availability Over Time",
+        "type": "timeseries",
+        "gridPos": {"h": 6, "w": 12, "x": 12, "y": 4},
+        "targets": [{"expr": "up", "legendFormat": "{{job}}"}]
+      }
+    ],
+    "time": {"from": "now-1h", "to": "now"},
+    "refresh": "10s"
+  }
+}

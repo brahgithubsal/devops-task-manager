@@ -1,0 +1,31 @@
+<div class="task-list">
+  <h2>📋 Liste des Tâches</h2>
+
+  <div *ngIf="loading" class="loading">Chargement...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="!loading && tasks.length === 0" class="empty">
+    Aucune tâche pour le moment. Créez-en une !
+  </div>
+
+  <div class="task-card" *ngFor="let task of tasks">
+    <div class="task-header">
+      <h3>{{ task.title }}</h3>
+      <span class="status-badge status-{{ task.status }}">
+        {{ getStatusLabel(task.status) }}
+      </span>
+    </div>
+    <p class="task-description" *ngIf="task.description">{{ task.description }}</p>
+    <div class="task-meta">
+      <small>Créée le : {{ task.created_at | date:'dd/MM/yyyy HH:mm' }}</small>
+    </div>
+    <div class="task-actions">
+      <button class="btn btn-secondary" (click)="toggleStatus(task)">
+        Changer statut
+      </button>
+      <button class="btn btn-danger" (click)="deleteTask(task.id!)">
+        Supprimer
+      </button>
+    </div>
+  </div>
+</div>

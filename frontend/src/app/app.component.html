@@ -1,0 +1,5 @@
+<div class="container">
+  <h1>🚀 {{ title }}</h1>
+  <app-task-form (taskCreated)="onTaskCreated()"></app-task-form>
+  <app-task-list [refreshTrigger]="refreshTrigger"></app-task-list>
+</div>

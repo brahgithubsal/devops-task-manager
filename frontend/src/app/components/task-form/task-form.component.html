@@ -1,0 +1,27 @@
+<div class="task-form">
+  <h2>➕ Nouvelle Tâche</h2>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="title">Titre *</label>
+      <input id="title" type="text" [(ngModel)]="title" name="title"
+             placeholder="Ex: Configurer le pipeline CI/CD" required>
+    </div>
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" [(ngModel)]="description" name="description"
+                placeholder="Description de la tâche..." rows="3"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="status">Statut</label>
+      <select id="status" [(ngModel)]="status" name="status">
+        <option value="pending">À faire</option>
+        <option value="in_progress">En cours</option>
+        <option value="completed">Terminée</option>
+      </select>
+    </div>
+    <div *ngIf="error" class="error">{{ error }}</div>
+    <button type="submit" class="btn btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Création...' : 'Créer la tâche' }}
+    </button>
+  </form>
+</div>

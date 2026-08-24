@@ -1,0 +1,13 @@
+.task-list { margin-top: 24px; }
+.task-list h2 { margin-bottom: 16px; color: #334155; }
+.loading, .empty { padding: 20px; text-align: center; color: #64748b; }
+.error { padding: 12px; background: #fef2f2; color: #991b1b; border-radius: 6px; margin-bottom: 12px; }
+.task-card {
+  background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #0284c7;
+}
+.task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.task-header h3 { font-size: 1.05rem; color: #1e293b; }
+.task-description { color: #475569; font-size: 0.9rem; margin-bottom: 8px; }
+.task-meta { font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px; }
+.task-actions { display: flex; gap: 8px; }

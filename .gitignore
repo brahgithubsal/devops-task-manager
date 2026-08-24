@@ -1,0 +1,19 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environnement
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+dist/
+.angular/
+
+# Système
+.DS_Store
+Thumbs.db
