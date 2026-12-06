@@ -1,5 +1,4 @@
 {
-  "dashboard": {
     "id": null,
     "uid": "devops-task-manager",
     "title": "DevOps Task Manager — Dashboard",
@@ -48,4 +47,3 @@
     "time": {"from": "now-1h", "to": "now"},
     "refresh": "10s"
   }
-}

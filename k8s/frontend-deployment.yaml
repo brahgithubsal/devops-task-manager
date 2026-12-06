@@ -18,6 +18,10 @@ spec:
           image: username/devops-task-manager-frontend:latest
           ports:
             - containerPort: 80
+          env:
+            # nginx resolver ignores DNS search domains, so use the full service name
+            - name: BACKEND_HOST
+              value: backend.devops-task-manager.svc.cluster.local
           resources:
             requests:
               memory: "32Mi"

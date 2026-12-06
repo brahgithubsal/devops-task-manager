@@ -8,7 +8,7 @@ services:
   prometheus:
     image: prom/prometheus:v3.4.0
     ports:
-      - "9090:9090"
+      - "${PROMETHEUS_PORT:-9090}:9090"
     volumes:
       - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
       - ./monitoring/alert-rules.yml:/etc/prometheus/alert-rules.yml
@@ -23,7 +23,7 @@ services:
   grafana:
     image: grafana/grafana:11.6.0
     ports:
-      - "3000:3000"
+      - "${GRAFANA_PORT:-3000}:3000"
     environment:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=admin
@@ -40,7 +40,23 @@ services:
   node-exporter:
     image: prom/node-exporter:v1.9.1
     ports:
-      - "9100:9100"
+      - "${NODE_EXPORTER_PORT:-9100}:9100"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  # Container metrics (scraped by the "cadvisor" job in monitoring/prometheus.yml)
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.52.1
+    privileged: true
+    devices:
+      - /dev/kmsg
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
     networks:
       - app-network
     restart: unless-stopped

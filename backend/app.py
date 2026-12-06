@@ -5,10 +5,11 @@ Flask application with PostgreSQL for the DevOps Bootcamp Final Project.
 
 import os
 from datetime import datetime
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, Response
 from flask_cors import CORS
 import psycopg2
 from psycopg2.extras import RealDictCursor
+from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
 
 app = Flask(__name__)
 CORS(app)
@@ -56,6 +57,12 @@ def _serialize_task(task):
 @app.route('/api/health')
 def health():
     return jsonify({"status": "healthy"})
+
+
+@app.route('/metrics')
+def metrics():
+    """Prometheus scrape endpoint (text exposition format)."""
+    return Response(generate_latest(), mimetype=CONTENT_TYPE_LATEST)
 
 
 @app.route('/api/tasks', methods=['GET'])
